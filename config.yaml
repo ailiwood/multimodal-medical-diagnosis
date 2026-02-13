@@ -1,0 +1,237 @@
+# /home/a/PycharmProjects/crpc/config.yaml
+
+# General
+seed: 42
+project_name: "CRPC_Prediction"
+run_name: "mri_temporal_model_sota"
+
+# ---------------------------------------------------------------------------
+# SOTA Model Configuration
+# ---------------------------------------------------------------------------
+
+# Core Model Settings
+use_temporal: true           # Use standard model architecture for basic compatibility
+use_enhanced_mri: true       # Use standard MRI processing for compatibility
+use_clinical_features: true  # Enable clinical feature processing
+use_transformers: true       # Use transformer architecture for sequence modeling
+
+# SOTA Improvements
+use_feature_importance: true      # Weight features by importance
+use_calibration: true             # Apply confidence calibration
+use_hard_case_detection: true     # Special handling for hard cases
+use_asymmetric_focal_loss: true   # Asymmetric focal loss for imbalanced data
+use_cross_modal_attention: true   # Enhanced cross-modal integration
+use_dynamic_threshold: true       # Dynamic threshold optimization
+confidence_alpha: 0.05            # Confidence calibration parameter
+
+# Advanced MRI Processing - balanced for performance and stability
+mri_mode: "hybrid"
+use_roi: true
+use_patches: true
+use_quality: true
+use_multi_scale: true
+temporal_fusion: "transformer"
+mri_spatial_attention: true
+mri_use_attention: true
+
+# Radiomics Features
+use_radiomics: true
+radiomics_feature_dim: 512
+use_texture_features: true
+use_shape_features: true
+use_margin_features: true
+use_sequence_specific_radiomics: true
+radiomics_fusion_method: "attention"
+
+# ---------------------------------------------------------------------------
+# Loss Configuration
+# ---------------------------------------------------------------------------
+
+# Loss - optimized for precision-recall balance
+use_focal_loss: true
+focal_alpha: 0.75
+focal_gamma: 2.5
+
+# Asymmetric focal loss parameters for handling severe class imbalance
+focal_gamma_pos: 5.0
+focal_gamma_neg: 2.0
+focal_alpha_pos: 0.6
+focal_alpha_neg: 0.15
+use_uncertainty_weighting: true
+auto_balance_alpha: true
+
+# Dynamic alpha adjustment (precision-recall tuning)
+use_dynamic_focal_alpha: true
+dynamic_alpha_lr: 0.005
+dynamic_alpha_min: 0.6
+dynamic_alpha_max: 0.9
+dynamic_alpha_target_recall: 0.95
+
+# Feature-weighted loss
+use_feature_weighted_loss: true
+radiomics_loss_weight: 1.2           #
+
+# ---------------------------------------------------------------------------
+# Directories and Data
+# ---------------------------------------------------------------------------
+
+# Paths
+data_path: "./data/data_new.csv"
+output_dir: "./runs"
+checkpoints_dir: "checkpoints"
+logs_dir: "logs"
+
+# Data processing
+min_slices_required: 3
+handle_missing_with_special_value: true
+stratify_split: true
+use_time_value_detection: true
+clinical_time_columns: ["PSA", "TPSA", "FPSA"]
+
+# ---------------------------------------------------------------------------
+# Training Configuration
+# ---------------------------------------------------------------------------
+
+# Training hyperparameters
+epochs: 100
+batch_size: 32
+learning_rate: 0.001
+weight_decay: 0.000001
+num_workers: 4
+early_stop_patience: 10
+max_grad_norm: 1.0
+
+# Data balancing
+use_smote: true  #
+use_advanced_imbalance: true
+imbalance_tier1_strategy: "adasyn"
+imbalance_tier2_strategy: "borderline"
+
+# Advanced learning rate scheduler
+use_warmup: true
+warmup_epochs: 5  # Reduced for faster convergence
+scheduler_type: "cosine"  # Using cosine annealing for better convergence
+use_cyclic_momentum: true  # Kept disabled to avoid gradient issues
+use_swa: true  # Kept disabled to avoid gradient computation issues
+swa_start_epoch: 100  # Start SWA after this many epochs
+swa_freq: 5  # SWA model update frequency
+swa_lr: 0.0001  # SWA learning rate
+max_lr: 0.001  # Maximum learning rate for one cycle policy
+min_lr: 0.00001  # Minimum learning rate
+div_factor: 25  # Initial learning rate = max_lr/div_factor
+final_div_factor: 10000  # Final learning rate = max_lr/final_div_factor
+pct_start: 0.3  # Percentage of cycle spent increasing LR
+# Legacy scheduler parameters (kept for backward compatibility)
+step_size: 10
+gamma: 0.2
+plateau_patience: 15  # Increased patience for plateau scheduler if used
+plateau_factor: 0.5
+
+# DataLoader configuration
+prefetch_factor: 1  # Reduced from 2 to 1 to avoid memory issues
+persistent_workers: true  # Disabled to avoid memory leaks
+pin_memory: true # Disabled to avoid CUDA pin memory errors
+
+# Amp and Logging
+use_amp: true   # Re-enabled mixed precision for better performance
+use_wandb: true
+log_freq: 50
+use_cpu: false  # Use GPU for training
+track_per_class_metrics: true  # Track metrics per class
+
+# ---------------------------------------------------------------------------
+# Model Architecture
+# ---------------------------------------------------------------------------
+
+input_dim: 256
+hidden_dims: [512,256,256,128]  # Adjusted for better memory usage while maintaining depth
+dropout: 0.35  # Slightly increased to prevent overfitting with larger model
+
+# Transformer-based components
+n_transformer_layers: 4  # Reduced from 6 to 4 to avoid memory issues
+n_heads: 8  # Reduced from 16 to 8 to avoid memory issues
+
+# Uncertainty estimation
+use_uncertainty: true
+uncertainty_samples: 50  # Increased MC dropout samples for better uncertainty estimates
+eval_uncertainty: true
+mc_samples: 20
+
+# PSA dynamics features
+use_psa_dynamics: true
+use_time_embedding: true
+use_psa_nadir_detection: true
+use_psa_bounce_detection: true
+use_psa_growth_pattern: true
+use_psa_resistance_detection: true  # Detect hormone resistance specifically
+use_dual_exponential: true  # Model ADT response pattern
+use_psa_statistical_features: true  # Include statistical characterization
+
+# Time points in dataset
+time_points: ["1M", "3M", "6M", "1Y"]
+
+# ---------------------------------------------------------------------------
+# MRI Configuration
+# ---------------------------------------------------------------------------
+
+# Basic MRI settings
+use_mri: true
+mri_dir: "/home/a/下载/核磁数据"
+mri_time_points: ["1M", "3M", "6M", "1Y", "S", "M61230197"]
+mri_image_size: [256, 256]  # Reduced from 192 to 128 to avoid memory issues
+mri_num_slices: 16  # Reduced from 32 to 16 to avoid memory issues
+mri_output_dim: 256  # Reduced from 256 to 192 for better memory usage
+mri_base_filters: 48  # Reduced from 64 to 48 to avoid memory issues
+
+# ---------------------------------------------------------------------------
+# Text Processing Configuration
+# ---------------------------------------------------------------------------
+
+# Basic text settings
+use_text: true
+text_columns: ["病理-病理类型", "病理-肉眼所见", "病理-检查结论", "T", "N", "M", "P63", "P504S", "CK5/6"]
+
+# Enhanced text processing for Chinese pathology reports
+bert_model_path: "/home/a/.cache/huggingface/hub/models--bert-base-multilingual-cased/snapshots/3f076fdb1ab68d5b2880cb87a0886f315b8146f8"  # Better support for Chinese text
+text_max_length: 512
+text_embedding_dim: 768  # Doubled from 384 to 768 for full BERT dimensionality usage
+freeze_bert: true
+
+# Advanced text processing options
+text_pooling_strategy: "attention"  # Attention pooling performs best on medical reports
+use_medical_attention: true
+separate_section_encodings: true
+process_medical_entities: true
+use_bert_adapter: true  # Parameter-efficient fine-tuning
+adapter_size: 512  # Doubled from 128 to 256 for richer feature adaptation
+use_entity_recognition: true  # Medical entity recognition
+medical_vocabulary_size: 1000  # Doubled from 500 to 1000 for more comprehensive entity coverage
+use_weighted_section_pooling: true  # Weight different report sections by importance
+
+# ---------------------------------------------------------------------------
+# Multi-Modal Integration
+# ---------------------------------------------------------------------------
+
+# Skip connection for improved gradient flow
+use_skip: true
+
+# Enhanced cross-modal integration
+use_cross_modal_uncertainty: true  # Use uncertainty estimates for modality weighting
+use_missing_value_handling: true  # Better handling of missing modalities
+use_temporal_attention: true  # Temporal attention across sequences
+
+# Modality importance weights
+modality_importance:
+  clinical: 1.0
+  mri: 1.2  # Slight boost to MRI data
+  text: 1.1  # Slight boost to text pathology reports
+
+# Calibration and thresholding
+calibration_method: "temperature"  # Temperature scaling generally works best
+threshold_metric: "precision_recall"  # Better balance between precision and recall
+
+# Model ensembling for improved performance
+use_model_ensembling: true  # Use model ensembling for predictions
+ensemble_type: "weighted"  # Weighted averaging of predictions
+ensemble_weights: [0.6, 0.4]  # Weight best performance model higher
+ensemble_strategy: "model_checkpoint"  # Use different model checkpoints in ensemble

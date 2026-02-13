@@ -1,0 +1,25 @@
+Dataset Summary for CRPC Prediction
+===============================
+
+Total samples: 543
+Total features: 34
+
+Class Distribution:
+  - CRPC Positive: 0 (0.00%)
+  - CRPC Negative: 543 (100.00%)
+  - Class imbalance ratio: inf
+
+Missing Data:
+  - Features with missing values: 32 (94.12%)
+  - Features with >20% missing: 21 (61.76%)
+
+Key Features by Modality:
+  - Patient Demographics: Pat_ID, Pat_Age
+  - PSA Measurements: PSA_1M, PSA_3M, PSA_6M, PSA_1Y, PSA_velocity_1_to_3
+  - PSA Dynamics: DPSA_1M (%), DPSA_3M (%), DPSA_6M (%), DPSA_1Y (%)
+  - Gleason Score: Gleason_point
+  - Treatment: ADT_Start_Date, ADT_Start_PSA, ADT_Start_gt, GT_1M, DGT_1M, GT_3M, DGT_3M, GT_6M, DGT_6M, DGT_1Y
+
+Data Quality Notes:
+  - Poor data completeness
+  - Imbalanced class distribution
